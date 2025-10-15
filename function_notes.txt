@@ -1,0 +1,36 @@
+shuffle():
+
+No mapper output → mapper_outputs contains empty lists; solution: create empty reducer buckets and return them.
+
+Fewer pairs than reducer buckets → some buckets remain empty; solution: just leave empty kvlist_t* in those positions.
+
+More pairs than buckets, all keys distinct → multiple buckets get 0 or 1 pair; solution: still append each pair to hash(key) % num_reducer bucket; no problem arises.
+
+Multiple pairs with the same key → ensure all go into the same bucket; solution: always use the same hash function on the key.
+
+Null or invalid key/value in a pair → could crash hash function; solution: validate keys before hashing or skip null keys.
+
+Single mapper output list with many pairs → behaves like multiple lists; solution: iterate all nodes and assign each to bucket individually.
+    /*
+
+    Fewer pairs than reducer buckets → some buckets remain empty; 
+    solution: just leave empty kvlist_t* in those positions.
+    More pairs than buckets, all keys distinct → multiple buckets get 0 or 1 pair; 
+    solution: still append each pair to hash(key) % num_reducer bucket; no problem arises.
+    Multiple pairs with the same key → ensure all go into the same bucket; solution: 
+    always use the same hash function on the key.
+    Null or invalid key/value in a pair → could crash hash function; 
+    solution: validate keys before hashing or skip null keys.
+    */
+
+    No mapper output → mapper_outputs contains empty lists; solution: create empty reducer buckets and return them.
+
+Fewer pairs than reducer buckets → some buckets remain empty; solution: just leave empty kvlist_t* in those positions.
+
+More pairs than buckets, all keys distinct → multiple buckets get 0 or 1 pair; solution: still append each pair to hash(key) % num_reducer bucket; no problem arises.
+
+Multiple pairs with the same key → ensure all go into the same bucket; solution: always use the same hash function on the key.
+
+Null or invalid key/value in a pair → could crash hash function; solution: validate keys before hashing or skip null keys.
+
+Single mapper output list with many pairs → behaves like multiple lists; solution: iterate all nodes and assign each to bucket individually
